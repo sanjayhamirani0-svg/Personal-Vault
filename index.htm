@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BruhzVault | Secure Access</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --neon-green: #0f0;
+            --dark-bg: #050505;
+            --panel-bg: #0a0a0a;
+            --border-color: #333;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--dark-bg);
+            color: #ccc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border: 1px solid #0f0;
+        }
+
+        /* Hacker Glitch Effect */
+        .glitch {
+            position: relative;
+            color: white;
+            font-weight: bold;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 #00ff00;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(11px, 9999px, 86px, 0); }
+            20% { clip: rect(98px, 9999px, 5px, 0); }
+            40% { clip: rect(36px, 9999px, 69px, 0); }
+            60% { clip: rect(23px, 9999px, 3px, 0); }
+            80% { clip: rect(54px, 9999px, 88px, 0); }
+            100% { clip: rect(9px, 9999px, 21px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(2px, 9999px, 49px, 0); }
+            40% { clip: rect(18px, 9999px, 9px, 0); }
+            60% { clip: rect(82px, 9999px, 32px, 0); }
+            80% { clip: rect(44px, 9999px, 57px, 0); }
+            100% { clip: rect(3px, 9999px, 85px, 0); }
+        }
+
+        /* CRT Scanline Effect */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            position: fixed;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+        }
+
+        .border-neon {
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        .border-neon:hover, .border-neon:focus-within {
+            border-color: #0f0;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+
+        .btn-hacker {
+            background: transparent;
+            border: 1px solid #0f0;
+            color: #0f0;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-hacker:hover {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        .typewriter h1 {
+            overflow: hidden;
+            border-right: .15em solid #0f0;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #0f0; }
+        }
+
+        /* Project Card Hover Effect */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: rgba(0,0,0,0.8);
+            border: 1px solid #333;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .project-card:hover::before {
+            left: 100%;
+        }
+        
+        .project-card:hover {
+            border-color: #0f0;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover h3 {
+            color: #0f0;
+            text-shadow: 0 0 5px #0f0;
+        }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <div class="scanlines"></div>
+
+    <!-- Boot Sequence Overlay -->
+    <div id="boot-screen" class="fixed inset-0 bg-black z-[100] flex flex-col items-center justify-center font-mono text-[#0f0] p-8 cursor-wait">
+        <div class="w-full max-w-2xl">
+            <div id="boot-text" class="whitespace-pre-wrap text-sm md:text-base leading-tight"></div>
+            <div class="w-full h-2 bg-[#111] mt-8 border border-[#333]">
+                <div id="boot-progress" class="h-full bg-[#0f0] w-0 transition-all duration-100 ease-out"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Matrix Rain (Canvas) -->
+    <canvas id="matrix" class="fixed top-0 left-0 w-full h-full -z-10 opacity-20"></canvas>
+
+    <!-- Navigation -->
+    <nav class="border-b border-[#333] bg-black/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="terminal" class="text-[#0f0] w-6 h-6"></i>
+                    <span class="text-xl font-bold tracking-wider text-white glitch" data-text="BRUHZVAULT">BRUHZVAULT</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#projects" class="text-gray-300 hover:text-[#0f0] px-3 py-2 rounded-md text-sm font-medium transition-colors">Projects</a>
+                        <button id="nav-login-btn" onclick="showAuth('login')" class="text-gray-300 hover:text-[#0f0] px-3 py-2 rounded-md text-sm font-medium transition-colors">Login</button>
+                        <button id="nav-logout-btn" onclick="logout()" class="hidden text-red-400 hover:text-red-500 px-3 py-2 rounded-md text-sm font-medium transition-colors">Disconnect</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 z-10 relative">
+        
+        <!-- Welcome Hero -->
+        <div id="hero-section" class="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8">
+            <div class="typewriter">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">SECURE YOUR DATA_</h1>
+            </div>
+            <p class="text-xl text-gray-400 max-w-2xl">
+                Encrypted local vault for the next generation. Store your secrets with premium security simulation.
+            </p>
+            <div class="flex gap-4 mt-8">
+                <button onclick="showAuth('register')" class="btn-hacker px-8 py-3 rounded text-lg">Initialize Access</button>
+                <button onclick="showAuth('login')" class="border border-gray-600 text-gray-400 hover:text-white hover:border-white px-8 py-3 rounded text-lg transition-all">Existing User</button>
+            </div>
+            
+            <!-- Other Projects Showcase -->
+            <div id="projects" class="mt-24 w-full">
+                <h2 class="text-2xl font-bold text-[#0f0] mb-8 border-b border-[#333] pb-2 text-left w-full max-w-4xl mx-auto">/// NETWORK NODES</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    <!-- Project 1 -->
+                    <a href="https://bruhzansh.netlify.app" target="_blank" class="project-card block p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">BruhzAnsh</h3>
+                            <i data-lucide="external-link" class="w-4 h-4 text-gray-500 hover:text-[#0f0]"></i>
+                        </div>
+                        <p class="text-gray-500 text-sm font-mono">Personal portfolio and identity hub. Gateway to digital persona.</p>
+                    </a>
+                    <!-- Project 2 -->
+                    <a href="https://pinsave.netlify.app" target="_blank" class="project-card block p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">PinSave</h3>
+                            <i data-lucide="image" class="w-4 h-4 text-gray-500 hover:text-[#0f0]"></i>
+                        </div>
+                        <p class="text-gray-500 text-sm font-mono">Image curation and saving utility. Secure visual database.</p>
+                    </a>
+                    <!-- Project 3 -->
+                    <a href="https://bruhzmanager.netlify.app" target="_blank" class="project-card block p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">BruhzManager</h3>
+                            <i data-lucide="layout-dashboard" class="w-4 h-4 text-gray-500 hover:text-[#0f0]"></i>
+                        </div>
+                        <p class="text-gray-500 text-sm font-mono">Management and productivity dashboard. Organize workflow protocols.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auth Section (Hidden by default) -->
+        <div id="auth-section" class="hidden flex items-center justify-center min-h-[60vh]">
+            <div class="w-full max-w-md bg-black/90 p-8 border border-[#333] shadow-[0_0_20px_rgba(0,0,0,0.5)] relative">
+                <!-- Decorative corners -->
+                <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#0f0]"></div>
+                <div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#0f0]"></div>
+                <div class="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#0f0]"></div>
+                <div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#0f0]"></div>
+
+                <div class="text-center mb-8">
+                    <i data-lucide="lock" class="w-12 h-12 text-[#0f0] mx-auto mb-4"></i>
+                    <h2 id="auth-title" class="text-2xl font-bold text-white">SYSTEM ACCESS</h2>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-6">
+                    <div class="space-y-1">
+                        <label class="text-xs text-[#0f0] uppercase tracking-widest">Username</label>
+                        <input type="text" id="username" required class="w-full bg-[#050505] border border-[#333] text-white px-4 py-3 focus:outline-none focus:border-[#0f0] transition-colors font-mono" placeholder="Enter codename...">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs text-[#0f0] uppercase tracking-widest">Password</label>
+                        <input type="password" id="password" required class="w-full bg-[#050505] border border-[#333] text-white px-4 py-3 focus:outline-none focus:border-[#0f0] transition-colors font-mono" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full btn-hacker py-3 mt-4">
+                        <span id="auth-btn-text">AUTHENTICATE</span>
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center text-sm">
+                    <button onclick="toggleAuthMode()" class="text-gray-500 hover:text-[#0f0] transition-colors" id="auth-toggle-text">
+                        New user? Initialize registration
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard (Hidden by default) -->
+        <div id="dashboard-section" class="hidden">
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Sidebar -->
+                <div class="w-full md:w-64 space-y-4">
+                    <div class="p-4 border border-[#333] bg-black/50">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-full bg-[#333] flex items-center justify-center text-[#0f0]">
+                                <i data-lucide="user"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">LOGGED IN AS</p>
+                                <p id="current-user" class="font-bold text-white truncate w-32">...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showVault('passwords')" class="w-full text-left px-4 py-3 border border-transparent hover:border-[#0f0] hover:bg-[#0f0]/10 text-gray-300 hover:text-[#0f0] transition-all flex items-center gap-3">
+                        <i data-lucide="key"></i> Credentials
+                    </button>
+                    <button onclick="showVault('notes')" class="w-full text-left px-4 py-3 border border-transparent hover:border-[#0f0] hover:bg-[#0f0]/10 text-gray-300 hover:text-[#0f0] transition-all flex items-center gap-3">
+                        <i data-lucide="file-text"></i> Encrypted Notes
+                    </button>
+                    <button onclick="showVault('settings')" class="w-full text-left px-4 py-3 border border-transparent hover:border-[#0f0] hover:bg-[#0f0]/10 text-gray-300 hover:text-[#0f0] transition-all flex items-center gap-3">
+                        <i data-lucide="settings"></i> System Config
+                    </button>
+                </div>
+
+                <!-- Main Panel -->
+                <div class="flex-1 min-h-[500px] border border-[#333] bg-black/50 p-6 relative">
+                    <!-- Top Bar -->
+                    <div class="flex justify-between items-center mb-6 pb-4 border-b border-[#333]">
+                        <h2 id="panel-title" class="text-2xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="database" class="text-[#0f0]"></i> VAULT CONTENT
+                        </h2>
+                        <button onclick="openAddItemModal()" class="btn-hacker px-4 py-2 text-sm flex items-center gap-2">
+                            <i data-lucide="plus"></i> NEW ENTRY
+                        </button>
+                    </div>
+
+                    <!-- Content Grid -->
+                    <div id="vault-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Items will be injected here via JS -->
+                        <div class="col-span-full text-center py-20 text-gray-600">
+                            <i data-lucide="hard-drive" class="w-16 h-16 mx-auto mb-4 opacity-50"></i>
+                            <p>NO DATA FRAGMENTS FOUND</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal for Adding Items -->
+    <div id="add-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-[#050505] border border-[#0f0] p-6 shadow-[0_0_30px_rgba(0,255,0,0.1)]">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-white">ADD NEW FRAGMENT</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-red-500">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="add-item-form" onsubmit="handleAddItem(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-[#0f0] mb-1">TITLE</label>
+                    <input type="text" id="item-title" required class="w-full bg-[#000] border border-[#333] text-white px-3 py-2 focus:border-[#0f0] outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-[#0f0] mb-1">CONTENT / VALUE</label>
+                    <textarea id="item-content" required rows="4" class="w-full bg-[#000] border border-[#333] text-white px-3 py-2 focus:border-[#0f0] outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 mt-6">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-gray-400 hover:text-white">CANCEL</button>
+                    <button type="submit" class="btn-hacker px-6 py-2">ENCRYPT & SAVE</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-8 right-8 transform translate-y-24 transition-transform duration-300 z-50">
+        <div class="bg-black border border-[#0f0] text-white px-6 py-4 flex items-center gap-3 shadow-[0_0_15px_rgba(0,255,0,0.2)]">
+            <i data-lucide="terminal" class="text-[#0f0]"></i>
+            <span id="toast-message">Operation Successful</span>
+        </div>
+    </div>
+
+    <footer class="border-t border-[#333] py-8 bg-black">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm font-mono">
+                &copy; 2023 BRUHZVAULT SYSTEMS. ALL RIGHTS RESERVED. <br>
+                <span class="text-xs text-[#333]">SECURE_CONNECTION_ESTABLISHED_V.2.0.4</span>
+            </p>
+            <div class="mt-4 flex justify-center gap-4 text-gray-500">
+                <a href="#" class="hover:text-[#0f0]">Termcap</a>
+                <a href="#" class="hover:text-[#0f0]">Privacy_Hash</a>
+                <a href="#" class="hover:text-[#0f0]">Source_Code</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- MATRIX RAIN EFFECT ---
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        const alphabet = katakana + latin + nums;
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = [];
+
+        for( let x = 0; x < columns; x++ ) {
+            rainDrops[x] = 1;
+        }
+
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0'; // Green text
+            ctx.font = fontSize + 'px monospace';
+
+            for(let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if(rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975){
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        setInterval(draw, 30);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+
+        // --- APPLICATION LOGIC ---
+        
+        // Lucide Icons
+        lucide.createIcons();
+
+        // State
+        let currentUser = null;
+        let authMode = 'login'; // 'login' or 'register'
+        let currentView = 'passwords'; // 'passwords', 'notes'
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            runBootSequence();
+        });
+
+        function runBootSequence() {
+            const bootText = [
+                "INITIALIZING KERNEL...",
+                "LOADING DRIVERS... [OK]",
+                "CHECKING MEMORY INTEGRITY... [OK]",
+                "CONNECTING TO SECURE VAULT... [OK]",
+                "ESTABLISHING ENCRYPTED TUNNEL... [OK]",
+                "LOADING UI MODULES... [OK]",
+                "ACCESS GRANTED."
+            ];
+            
+            const textContainer = document.getElementById('boot-text');
+            const progress = document.getElementById('boot-progress');
+            const overlay = document.getElementById('boot-screen');
+            
+            let i = 0;
+            let width = 0;
+            
+            const interval = setInterval(() => {
+                if (i < bootText.length) {
+                    const p = document.createElement('p');
+                    p.textContent = `> ${bootText[i]}`;
+                    textContainer.appendChild(p);
+                    i++;
+                    width += (100 / bootText.length);
+                    progress.style.width = `${width}%`;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        overlay.style.opacity = '0';
+                        overlay.style.pointerEvents = 'none';
+                        setTimeout(() => {
+                            overlay.remove();
+                            checkSession();
+                        }, 500);
+                    }, 500);
+                }
+            }, 300);
+        }
+
+        function checkSession() {
+            const sessionUser = localStorage.getItem('bruhz_session');
+            if (sessionUser) {
+                currentUser = sessionUser;
+                showDashboard();
+            } else {
+                showHero();
+            }
+        }
+
+        // Navigation & Views
+        function showHero() {
+            document.getElementById('hero-section').classList.remove('hidden');
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('nav-login-btn').classList.remove('hidden');
+            document.getElementById('nav-logout-btn').classList.add('hidden');
+        }
+
+        function showAuth(mode) {
+            authMode = mode;
+            document.getElementById('hero-section').classList.add('hidden');
+            document.getElementById('auth-section').classList.remove('hidden');
+            document.getElementById('dashboard-section').classList.add('hidden');
+            updateAuthUI();
+        }
+
+        function showDashboard() {
+            document.getElementById('hero-section').classList.add('hidden');
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.remove('hidden');
+            document.getElementById('nav-login-btn').classList.add('hidden');
+            document.getElementById('nav-logout-btn').classList.remove('hidden');
+            document.getElementById('current-user').textContent = currentUser;
+            loadVaultItems();
+        }
+
+        // Auth Logic
+        function updateAuthUI() {
+            const title = document.getElementById('auth-title');
+            const btnText = document.getElementById('auth-btn-text');
+            const toggleText = document.getElementById('auth-toggle-text');
+
+            if (authMode === 'login') {
+                title.textContent = 'SYSTEM ACCESS';
+                btnText.textContent = 'AUTHENTICATE';
+                toggleText.textContent = 'New user? Initialize registration';
+            } else {
+                title.textContent = 'NEW USER REGISTRATION';
+                btnText.textContent = 'REGISTER IDENTITY';
+                toggleText.textContent = 'Already registered? Login here';
+            }
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            updateAuthUI();
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (!user || !pass) return showToast('Invalid credentials', 'error');
+
+            const db = JSON.parse(localStorage.getItem('bruhz_users') || '{}');
+
+            if (authMode === 'register') {
+                if (db[user]) {
+                    showToast('Identity already exists', 'error');
+                } else {
+                    db[user] = { password: pass, created: Date.now() };
+                    localStorage.setItem('bruhz_users', JSON.stringify(db));
+                    showToast('Registration complete. Logging in...');
+                    loginUser(user);
+                }
+            } else {
+                if (db[user] && db[user].password === pass) {
+                    loginUser(user);
+                } else {
+                    showToast('Access Denied: Invalid Credentials', 'error');
+                }
+            }
+        }
+
+        function loginUser(user) {
+            currentUser = user;
+            localStorage.setItem('bruhz_session', user);
+            showDashboard();
+            showToast(`Welcome back, ${user}`);
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('bruhz_session');
+            showHero();
+            showToast('Session terminated');
+        }
+
+        // Vault Logic
+        function showVault(view) {
+            currentView = view;
+            if(view === 'settings') {
+                // simple placeholder for settings
+                document.getElementById('panel-title').innerHTML = `<i data-lucide="settings" class="text-[#0f0]"></i> SYSTEM CONFIG`;
+                document.getElementById('vault-content').innerHTML = `
+                    <div class="col-span-full p-6 border border-[#333] bg-black">
+                        <h3 class="text-xl text-white mb-4">ACCOUNT SETTINGS</h3>
+                        <p class="text-gray-400 mb-4">Current User: <span class="text-[#0f0]">${currentUser}</span></p>
+                        <button onclick="logout()" class="border border-red-500 text-red-500 px-4 py-2 hover:bg-red-500 hover:text-white transition-colors">TERMINATE SESSION</button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+            
+            const title = view === 'passwords' ? 'CREDENTIALS' : 'ENCRYPTED NOTES';
+            const icon = view === 'passwords' ? 'key' : 'file-text';
+            document.getElementById('panel-title').innerHTML = `<i data-lucide="${icon}" class="text-[#0f0]"></i> ${title}`;
+            loadVaultItems();
+        }
+
+        function getVaultKey() {
+            return `bruhz_vault_${currentUser}_${currentView}`;
+        }
+
+        function loadVaultItems() {
+            if(currentView === 'settings') return;
+
+            const items = JSON.parse(localStorage.getItem(getVaultKey()) || '[]');
+            const container = document.getElementById('vault-content');
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-20 text-gray-600">
+                        <i data-lucide="hard-drive" class="w-16 h-16 mx-auto mb-4 opacity-50"></i>
+                        <p>NO DATA FRAGMENTS FOUND</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = items.map((item, index) => `
+                    <div class="bg-black/80 border border-[#333] p-4 hover:border-[#0f0] transition-colors group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex gap-2 bg-black/50 backdrop-blur-sm rounded-bl">
+                             <button onclick="deleteItem(${index})" class="text-red-500 hover:text-red-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                        <h3 class="font-bold text-white mb-2 truncate pr-8">${item.title}</h3>
+                        <div class="bg-[#050505] p-2 border border-[#222] text-xs font-mono text-gray-400 break-all h-24 overflow-y-auto custom-scrollbar">
+                            ${item.content}
+                        </div>
+                        <div class="mt-2 text-[10px] text-gray-600 uppercase">
+                            ENCRYPTED: ${new Date(item.date).toLocaleDateString()}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function openAddItemModal() {
+            if(currentView === 'settings') return;
+            document.getElementById('add-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('add-modal').classList.add('hidden');
+            document.getElementById('add-item-form').reset();
+        }
+
+        function handleAddItem(e) {
+            e.preventDefault();
+            const title = document.getElementById('item-title').value;
+            const content = document.getElementById('item-content').value;
+
+            const items = JSON.parse(localStorage.getItem(getVaultKey()) || '[]');
+            items.push({
+                title,
+                content,
+                date: Date.now()
+            });
+
+            localStorage.setItem(getVaultKey(), JSON.stringify(items));
+            
+            closeModal();
+            loadVaultItems();
+            showToast('Fragment Encrypted & Saved');
+        }
+
+        function deleteItem(index) {
+            if(!confirm('CONFIRM DELETION? This action cannot be undone.')) return;
+            
+            const items = JSON.parse(localStorage.getItem(getVaultKey()) || '[]');
+            items.splice(index, 1);
+            localStorage.setItem(getVaultKey(), JSON.stringify(items));
+            loadVaultItems();
+            showToast('Fragment Deleted');
+        }
+
+        // Utilities
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-24');
+            
+            if (type === 'error') {
+                toast.querySelector('div').classList.replace('border-[#0f0]', 'border-red-500');
+                toast.querySelector('.text-[#0f0]').classList.replace('text-[#0f0]', 'text-red-500');
+            } else {
+                toast.querySelector('div').classList.replace('border-red-500', 'border-[#0f0]');
+                const icon = toast.querySelector('.text-red-500');
+                if(icon) icon.classList.replace('text-red-500', 'text-[#0f0]');
+            }
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-24');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
